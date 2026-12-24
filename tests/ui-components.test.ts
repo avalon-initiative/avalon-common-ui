@@ -1069,10 +1069,12 @@ describe('AvalonMultiSelect', () => {
   it('renders the trigger with its label and a closed popover', () => {
     const wrapper = mount(AvalonMultiSelect, {
       props: { label: 'Role', options: [{ value: 'a', label: 'Alpha' }], modelValue: [] },
+      attachTo: document.body,
     })
     expect(wrapper.get('button').text()).toBe('Role')
     expect(wrapper.get('button').attributes('aria-expanded')).toBe('false')
     expect(wrapper.find('[role="group"]').isVisible()).toBe(false)
+    wrapper.unmount()
   })
 })
 
